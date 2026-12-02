@@ -16,9 +16,14 @@
     "new-salon": "tsx scripts/new-salon.ts",
     "setup-demo": "tsx scripts/setup-demo.ts",
     "salon-paid": "tsx scripts/salon-paid.ts",
+    "photo-thumbs": "tsx scripts/photo-thumbs.ts",
     "check:bundle": "node scripts/check-public-bundle.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/bodoni-moda": "5.3.0",
+    "@fontsource-variable/cairo": "5.3.0",
+    "@fontsource-variable/jost": "5.3.0",
+    "@fontsource/amiri": "5.3.0",
     "@hookform/resolvers": "5.9.2",
     "@radix-ui/react-alert-dialog": "1.2.1",
     "@radix-ui/react-checkbox": "1.4.1",
@@ -49,6 +54,7 @@
     "autoprefixer": "^10.4.19",
     "jsdom": "^29.1.1",
     "postcss": "^8.4.39",
+    "sharp": "0.35.6",
     "tailwindcss": "^3.4.4",
     "tsx": "^4.23.15",
     "typescript": "^5.4.5",

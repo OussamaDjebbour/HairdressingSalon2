@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useLang } from '../context/LanguageContext';
 import { countText } from '../data/formatters';
+import { ThumbImage } from './ThumbImage';
 
 /**
  * One category as a disclosure: a header button (label, "n prestations", optional ticked badge, chevron)
@@ -25,8 +26,8 @@ export function CategorySection({
   open: boolean;
   onToggle: () => void;
   as?: 'h3' | 'h4';
-  /** Decorative photo shown in the header while the section is closed. */
-  thumbnail?: string;
+  /** Decorative photo shown in the header while the section is closed: a small copy and the full photo to fall back on. */
+  thumbnail?: { src: string; fallback: string };
   children: ReactNode;
 }) {
   const { t, lang } = useLang();
@@ -43,7 +44,7 @@ export function CategorySection({
           className="flex w-full min-h-[44px] items-center gap-3 py-3 text-start focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-rose-900"
         >
           {thumbnail && !open && (
-            <img src={thumbnail} alt="" loading="lazy" className="w-14 aspect-[3/4] object-cover shrink-0" />
+            <ThumbImage {...thumbnail} className="w-14 aspect-[3/4] object-cover shrink-0" />
           )}
           {/* The visible words are the button's name (voice control users say what they see). */}
           <span className="min-w-0 break-words font-display text-lg text-rose-900">{label}</span>{' '}

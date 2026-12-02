@@ -131,6 +131,24 @@ describe('Services (La carte)', () => {
     expect(screen.getByRole('link', { name: /Brushing/ }).querySelector('img')).toBeNull();
   });
 
+  it('rows and headers show the small copy, and the full photo when the small copy fails to load', () => {
+    list = [
+      { ...mk('s1', 'coiffure', 'Coupe', 'https://x.test/a.jpg'), thumb: 'https://x.test/thumbs/a.jpg' },
+      { ...mk('s2', 'beaute', 'Ongles', 'https://x.test/o.jpg'), thumb: 'https://x.test/thumbs/o.jpg' },
+    ];
+    renderCarte();
+    const header = headers()[0].querySelector('img')!;
+    expect(header).toHaveAttribute('src', 'https://x.test/thumbs/a.jpg');
+    fireEvent.error(header);
+    expect(headers()[0].querySelector('img')).toHaveAttribute('src', 'https://x.test/a.jpg');
+
+    fireEvent.click(headers()[1]);
+    const row = screen.getByRole('link', { name: /Ongles/ }).querySelector('img')!;
+    expect(row).toHaveAttribute('src', 'https://x.test/thumbs/o.jpg');
+    fireEvent.error(row);
+    expect(screen.getByRole('link', { name: /Ongles/ }).querySelector('img')).toHaveAttribute('src', 'https://x.test/o.jpg');
+  });
+
 
 
   it('closed category headers show the first photographed service as a thumbnail when every category has one', () => {

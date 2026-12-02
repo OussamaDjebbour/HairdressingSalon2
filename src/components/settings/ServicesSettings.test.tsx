@@ -70,7 +70,7 @@ beforeEach(() => {
   removeFiles.mockReset();
   removeFiles.mockResolvedValue({ error: null });
   preparePhoto.mockReset();
-  preparePhoto.mockResolvedValue(new Blob(['x'], { type: 'image/jpeg' }));
+  preparePhoto.mockResolvedValue({ full: new Blob(['x'], { type: 'image/jpeg' }), thumb: new Blob(['t'], { type: 'image/jpeg' }) });
   URL.createObjectURL = vi.fn(() => 'blob:preview');
   URL.revokeObjectURL = vi.fn();
 });
@@ -337,7 +337,7 @@ describe('ServicesSettings photo', () => {
     expect(screen.getByRole('button', { name: 'Retirer' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }));
     expect(await screen.findByText('Prestation ajoutée')).toBeInTheDocument();
-    expect(upload).toHaveBeenCalledTimes(1);
+    expect(upload).toHaveBeenCalledTimes(2); // the photo and its thumbnail
     const path = upload.mock.calls[0][0] as string;
     expect(photoRpcs()).toEqual([['admin_set_service_photo', { p_id: 'new-1', p_path: path }]]);
   });
@@ -375,14 +375,14 @@ describe('ServicesSettings photo', () => {
   });
 
   it('disables Enregistrer while the photo is being prepared', async () => {
-    let resolve!: (b: Blob) => void;
-    preparePhoto.mockReturnValue(new Promise<Blob>((r) => { resolve = r; }));
+    let resolve!: (b: { full: Blob; thumb: Blob }) => void;
+    preparePhoto.mockReturnValue(new Promise<{ full: Blob; thumb: Blob }>((r) => { resolve = r; }));
     renderIt();
     fillNew();
     pick();
     await waitFor(() => expect(screen.getByRole('button', { name: 'Enregistrer' })).toBeDisabled());
     expect(screen.getByRole('button', { name: 'Ajouter une photo' })).toBeDisabled();
-    resolve(new Blob(['x']));
+    resolve({ full: new Blob(['x']), thumb: new Blob(['t']) });
     await waitFor(() => expect(screen.getByRole('button', { name: 'Enregistrer' })).toBeEnabled());
   });
 

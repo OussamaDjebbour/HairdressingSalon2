@@ -10,6 +10,8 @@ export interface Service {
   price: number;
   duration: number;
   image: string;
+  /** A small copy of `image` for La carte (photoThumbUrl); absent where only the full photo is known. */
+  thumb?: string;
   icon: string;
   active: boolean;
   sortOrder: number;

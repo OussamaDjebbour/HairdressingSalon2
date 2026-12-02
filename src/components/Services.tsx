@@ -11,6 +11,7 @@ import { useBookingIntent } from '../context/BookingIntentContext';
 import { effectivePrice } from '../data/pricing';
 import { PriceTag } from './PriceTag';
 import { PackIncludes } from './PackIncludes';
+import { ThumbImage } from './ThumbImage';
 
 /** One line of the carte: tapping it opens the booking on that service. */
 function Row({ service }: { service: Service }) {
@@ -26,10 +27,9 @@ function Row({ service }: { service: Service }) {
         className="group flex gap-4 sm:gap-5 py-5 border-b border-rose-900/10 transition-colors duration-300 hover:border-rose-900/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-900"
       >
         {service.image && (
-          <img
-            src={service.image}
-            alt=""
-            loading="lazy"
+          <ThumbImage
+            src={service.thumb || service.image}
+            fallback={service.image}
             className="w-28 sm:w-36 aspect-[3/4] object-cover shrink-0 self-start"
           />
         )}
@@ -75,7 +75,10 @@ export function Services() {
   // Every category starts closed (the user's choice: La carte opens on the list of categories); several may be open.
   const [open, setOpen] = useState<CategoryKey[]>([]);
   // Thumbnails only when every category can show one, so the headers stay uniform.
-  const thumbOf = (items: Service[]) => items.find((s) => s.image)?.image;
+  const thumbOf = (items: Service[]) => {
+    const s = items.find((x) => x.image);
+    return s ? { src: s.thumb || s.image, fallback: s.image } : undefined;
+  };
   const showThumbs = groups.length > 1 && groups.every((g) => thumbOf(g.items));
   // In an accordion the section's own rule closes the list, so the last row drops its rule.
   const list = (items: Service[], sectioned = false) => (
