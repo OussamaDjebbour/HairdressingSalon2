@@ -19,8 +19,8 @@ describe('admin fonts', () => {
     expect(links[0]).toHaveAttribute('href', ADMIN_FONTS_URL);
   });
 
-  it("are not in index.html, which links only the client page's fonts (Cairo included, for Arabic)", () => {
+  it('are not in index.html, which loads no fonts from Google (the client page serves its own, src/fonts.ts)', () => {
     expect(indexHtml).not.toMatch(/family=(Inter|Fraunces)/);
-    for (const family of ['Bodoni+Moda', 'Jost', 'Amiri', 'Cairo']) expect(indexHtml).toContain(`family=${family}`);
+    expect(indexHtml).not.toContain('fonts.googleapis.com');
   });
 });

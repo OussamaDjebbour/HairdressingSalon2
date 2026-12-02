@@ -11,11 +11,12 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Salon" />
     <meta name="description" content="Salon de coiffure et de beauté. Réservez votre rendez-vous en ligne." />
-    <!-- Fonts: linked here (not @import in CSS) so they download in parallel with the app instead of after it. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- The client page's fonts only (Cairo: Arabic text, admin too). The admin adds Inter and Fraunces itself (src/lib/adminFonts.ts). -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500;600&family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&display=swap" />
+    <!-- The client page's fonts (Bodoni Moda, Jost, Amiri, Cairo) are served with the app (src/fonts.ts): no
+         round trip to Google before the first paint. The admin adds Inter and Fraunces itself (src/lib/adminFonts.ts). -->
+    <!-- The app's first data requests go to Supabase: open that connection while the script downloads.
+         Two hints: data calls are CORS (anonymous), photos are not, and browsers keep separate connections. -->
+    <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
+    <link rel="preconnect" href="%VITE_SUPABASE_URL%" />
   </head>
   <body>
     <div id="root"></div>

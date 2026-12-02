@@ -4,9 +4,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['Fraunces', 'Cairo', 'serif'],
-        sans: ['Inter', 'Cairo', 'sans-serif'],
-        arabic: ['Cairo', 'sans-serif'],
+        display: ['Fraunces', '"Cairo Variable"', 'serif'],
+        sans: ['Inter', '"Cairo Variable"', 'sans-serif'],
+        arabic: ['"Cairo Variable"', 'sans-serif'],
       },
       colors: {
         // The client page's grounds (html.site): a cool blush pearl, not the admin's cream.

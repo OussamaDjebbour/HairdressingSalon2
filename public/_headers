@@ -1,0 +1,5 @@
+# Cloudflare Pages response headers (static files only: /assets/* never reaches the functions).
+# Vite names every built file after its content, so a changed file gets a new name: browsers may
+# keep them a year without asking again. Pages' default makes them revalidate on every visit.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

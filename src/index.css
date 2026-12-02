@@ -29,11 +29,11 @@
 
   [dir='rtl'] body,
   [dir='rtl'] .font-sans {
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Cairo Variable', sans-serif;
   }
 
   [dir='rtl'] .font-display {
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Cairo Variable', sans-serif;
     font-weight: 600;
   }
 
@@ -50,21 +50,21 @@
      The admin shares the component classes below but never has .site, so it keeps its look. ---- */
   html.site body {
     @apply bg-pearl-50 text-rose-900;
-    font-family: 'Jost', 'Cairo', sans-serif;
+    font-family: 'Jost Variable', 'Cairo Variable', sans-serif;
     font-feature-settings: normal;
   }
   html.site .font-sans {
-    font-family: 'Jost', 'Cairo', sans-serif;
+    font-family: 'Jost Variable', 'Cairo Variable', sans-serif;
   }
   html.site[dir='rtl'] body,
   html.site[dir='rtl'] .font-sans {
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Cairo Variable', sans-serif;
   }
   /* Latin keeps Bodoni in both directions (salon names, the French tagline); Arabic falls through to Amiri.
      Always regular weight: the faces are drawn for it, and font-semibold must not fake-bold them. */
   html.site .font-display,
   html.site[dir='rtl'] .font-display {
-    font-family: 'Bodoni Moda', 'Amiri', serif;
+    font-family: 'Bodoni Moda Variable', 'Amiri', serif;
     font-weight: 400;
     font-optical-sizing: auto;
   }
