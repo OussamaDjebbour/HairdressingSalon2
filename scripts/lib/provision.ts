@@ -115,11 +115,6 @@ export function localPhotos(config: SalonConfig, { settings }: PayloadOptions = 
   return [...new Set(refs.filter((r): r is string => r !== undefined && isLocalPhoto(r)))];
 }
 
-/** Where a local photo is stored in the `salon-photos` bucket. */
-export function storagePath(salonId: string, ref: string): string {
-  return `${salonId}/${ref}`;
-}
-
 export function buildProvisionPayload(
   config: SalonConfig,
   palette: Palette,

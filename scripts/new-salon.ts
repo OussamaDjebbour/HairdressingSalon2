@@ -19,7 +19,7 @@
  */
 import { randomBytes } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { extname, join } from 'node:path';
+import { join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { generatePalette } from '../src/lib/palette';
@@ -28,14 +28,12 @@ import { addDomain, ensureCname, findZone, isRegisteredDomain, pagesHostnames, p
 import { ConfigError, parseSalonConfig, type SalonConfig } from './lib/config';
 import { confirmContinue, existingSalonLines, type CurrentSalon } from './lib/existing';
 import { prefixConfigIds } from './lib/ids';
-import { buildProvisionPayload, localPhotos, provisionErrorMessage, storagePath } from './lib/provision';
+import { buildProvisionPayload, localPhotos, provisionErrorMessage } from './lib/provision';
+import { preparePhoto, type PreparedPhoto } from './lib/photos';
+import { LONG_CACHE } from './lib/thumbs';
 
 const BUCKET = 'salon-photos';
 
-const CONTENT_TYPES: Record<string, string> = {
-  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp',
-  '.avif': 'image/avif', '.gif': 'image/gif',
-};
 
 function parseArgs(argv: string[]) {
   const flags = new Set(argv.filter((a) => a.startsWith('--')));
@@ -97,19 +95,35 @@ async function confirmExisting(slug: string, id: string, current: CurrentSalon, 
   }
 }
 
-async function uploadPhotos(supabase: SupabaseClient, slug: string, config: SalonConfig, settings: boolean) {
-  const urls: Record<string, string> = {};
+/** Every local photo shrunk to JPEG with its thumbnail, by ref (the hero gets the larger size). */
+async function preparePhotos(slug: string, config: SalonConfig, settings: boolean): Promise<Map<string, PreparedPhoto>> {
+  const prepared = new Map<string, PreparedPhoto>();
   for (const ref of localPhotos(config, { settings })) {
-    const path = storagePath(config.id, ref);
-    const { error } = await supabase.storage.from(BUCKET).upload(path, readFileSync(photoFile(slug, ref)), {
-      upsert: true,
-      contentType: CONTENT_TYPES[extname(ref).toLowerCase()] ?? 'application/octet-stream',
-    });
-    if (error) fail(`Upload of ${ref} failed: ${error.message}`);
-    urls[ref] = supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-    ok(`Photo ${ref} → ${BUCKET}/${path}`);
+    try {
+      prepared.set(ref, await preparePhoto(config.id, ref, readFileSync(photoFile(slug, ref)), ref === config.heroPhoto));
+    } catch (e) {
+      fail(`Photo ${ref} could not be read as an image: ${(e as Error).message}`);
+    }
   }
-  if (!Object.keys(urls).length) ok('No local photos to upload');
+  return prepared;
+}
+
+/**
+ * Uploads each photo and its thumbnail. Names follow the content, so a re-run with the same photo
+ * rewrites the same files and a changed photo gets new ones: both are cached for a year.
+ */
+async function uploadPhotos(supabase: SupabaseClient, photos: Map<string, PreparedPhoto>) {
+  const urls: Record<string, string> = {};
+  const options = { upsert: true, contentType: 'image/jpeg', cacheControl: LONG_CACHE };
+  for (const [ref, p] of photos) {
+    for (const [path, bytes] of [[p.path, p.photo], [p.thumbPath, p.thumb]] as const) {
+      const { error } = await supabase.storage.from(BUCKET).upload(path, bytes, options);
+      if (error) fail(`Upload of ${ref} (${path}) failed: ${error.message}`);
+    }
+    urls[ref] = supabase.storage.from(BUCKET).getPublicUrl(p.path).data.publicUrl;
+    ok(`Photo ${ref} → ${BUCKET}/${p.path} (${Math.round(p.photo.length / 1024)} KB, thumbnail ${Math.round(p.thumb.length / 1024)} KB)`);
+  }
+  if (!photos.size) ok('No local photos to upload');
   return urls;
 }
 
@@ -210,11 +224,14 @@ async function main() {
   // except ids this salon already has (launched before the prefix), so a re-run updates its rows.
   const items = prefixConfigIds(config, supabase && current ? await salonItemIds(supabase, config.id) : new Set());
 
+  // Photos are shrunk before anything is written, so a file that isn't an image stops the run early.
+  const photos = await preparePhotos(slug, config, settings);
+
   if (dryRun) {
     if (!supabase) warn('No database access (.env.admin): showing the payload for a new salon');
     const base = supabaseUrl?.replace(/\/+$/, '');
-    const urls = Object.fromEntries(localPhotos(config, { settings }).map((ref) => [ref,
-      base ? `${base}/storage/v1/object/public/${BUCKET}/${storagePath(config.id, ref)}` : `<upload of ${ref}>`]));
+    const urls = Object.fromEntries([...photos].map(([ref, p]) => [ref,
+      base ? `${base}/storage/v1/object/public/${BUCKET}/${p.path}` : `<upload of ${p.path}>`]));
     console.log(JSON.stringify(buildProvisionPayload(items, palette, urls, undefined, { settings, addOwner }), null, 2));
     ok('Dry run: the payload above is valid (owner_user_id is added once the login exists); nothing was written');
     return;
@@ -222,7 +239,7 @@ async function main() {
   if (!supabase || !supabaseUrl) return fail('SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set (in .env.admin)');
 
   // 3. photos
-  const photoUrls = await uploadPhotos(supabase, slug, config, settings);
+  const photoUrls = await uploadPhotos(supabase, photos);
 
   // 4. owner login
   const owner = await ensureOwner(supabase, config.owner.email);
