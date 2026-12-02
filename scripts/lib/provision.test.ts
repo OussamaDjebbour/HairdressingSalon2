@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { generatePalette } from '../../src/lib/palette';
 import { parseSalonConfig, type SalonConfig } from './config';
-import { buildProvisionPayload, localPhotos, provisionErrorMessage, storagePath } from './provision';
+import { buildProvisionPayload, localPhotos, provisionErrorMessage } from './provision';
 
 const exampleJson = () =>
   JSON.parse(readFileSync(new URL('../../salons/example.json', import.meta.url), 'utf8'));
@@ -169,10 +169,6 @@ describe('photos', () => {
     json.services[1].photo = 'couleur.jpg';
     json.stylists[1].photo = 'hero.jpg';
     expect(localPhotos(parseSalonConfig(json))).toEqual(['hero.jpg', 'couleur.jpg']);
-  });
-
-  it('stores a photo under the salon id', () => {
-    expect(storagePath('sara', 'team/lina.jpg')).toBe('sara/team/lina.jpg');
   });
 });
 

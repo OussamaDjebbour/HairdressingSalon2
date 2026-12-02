@@ -121,6 +121,11 @@ describe('parseSalonConfig', () => {
     expect(errorOf(json)).toMatch(/heroPhoto:/);
   });
 
+  it('rejects a local photo inside uploads/ or thumbs/ (reserved in the bucket)', () => {
+    for (const bad of ['uploads/a.jpg', 'thumbs/a.jpg']) expect(errorOf({ ...example(), heroPhoto: bad })).toMatch(/heroPhoto:.*reserved/);
+    expect(parseSalonConfig({ ...example(), heroPhoto: 'team/thumbs.jpg' }).heroPhoto).toBe('team/thumbs.jpg');
+  });
+
   it('rejects a local photo whose extension the bucket does not accept', () => {
     for (const bad of ['logo.svg', 'photo.bmp', 'noext']) {
       expect(errorOf({ ...example(), heroPhoto: bad })).toMatch(/heroPhoto:.*(jpg|JPG)/);

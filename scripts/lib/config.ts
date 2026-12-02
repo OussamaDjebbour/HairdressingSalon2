@@ -150,6 +150,9 @@ export function parseSalonConfig(json: unknown): SalonConfig {
     if (v.startsWith('/') || v.includes('\\') || v.split('/').some((part) => part === '..' || part === '' || part === '.')) {
       err(field, `${show(v)} must be an https:// URL or a file name inside salons/<slug>/photos/`);
     }
+    if (/^(uploads|thumbs)\//.test(v)) {
+      err(field, `${show(v)}: the uploads/ and thumbs/ folders are reserved (the owner's photos and the small copies); rename the folder`);
+    }
     if (!/\.(jpe?g|png|webp|avif|gif)$/i.test(v)) {
       err(field, `${show(v)} must be a JPG, PNG, WebP, AVIF or GIF file (SVG is not accepted)`);
     }

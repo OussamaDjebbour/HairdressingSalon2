@@ -18,7 +18,10 @@ The script, step by step (each line printed with ✓, ! for a warning, ✗ for a
 1. loads `.env.admin` (every variable it needs is checked before anything is written) and checks
    `salons/<slug>.json` (every mistake is listed with its field);
 2. makes the colour shades from `color` and warns when a shade had to be darkened to stay readable;
-3. uploads the local photos to the `salon-photos` bucket, under `<salon id>/`;
+3. shrinks each local photo to a JPEG (hero 2400 px on the long side, others 1600 px; upright, white behind
+   transparency), names it after its content (`<salon id>/coupe-<hash>.jpg`), makes a 480 px copy for La carte
+   (`<salon id>/thumbs/coupe-<hash>.jpg`) and uploads both to the `salon-photos` bucket, cached for a year
+   (a changed photo gets a new name; a file that isn't a readable image stops the run before anything is written);
 4. finds the owner's login by email, or creates it with a password **printed once**;
 5. creates the salon (`provision_salon`) with everything in the file, or updates an existing one (see re-running below);
 6. attaches each domain to the Cloudflare Pages project (a bare domain also gets `www.`) and adds
@@ -86,7 +89,9 @@ Example of an own category (a service then says `"category": "custom:sara-mariee
 
 Service, stylist and category ids are shared by all salons, so the script puts the salon id in front of them: write short ids (`coupe`, `amina`) and they are stored as `<salon id>-coupe`, `<salon id>-amina` (references in a stylist's `services` and in `"custom:<id>"` follow). An id that already starts with `<salon id>-` is kept, and so is an id the salon already has (a salon launched before this rule keeps its rows on a re-run). A prefixed id must fit in 60 characters.
 A photo is either a file name inside `salons/<slug>/photos/` (e.g. `"coupe.jpg"`, uploaded by the
-script; JPG, PNG, WebP, AVIF or GIF, 20 MB max; SVG not accepted) or an `https://` address used as is.
+script; JPG, PNG, WebP, AVIF or GIF, 20 MB max; SVG not accepted; not inside an `uploads/` or `thumbs/`
+folder, which the bucket reserves) or an `https://` address used as is. No need to resize local photos first:
+the script does it.
 **Photos that look right.** The site opens on the hero photo at full screen height, so pick a photo of a
 result — hair, a face, light — never tools, sinks or gloves. Portrait or wide, at least 1600 px on the long
 side, with the subject in the upper half (the salon's name sits on the lower part). Service photos show as
