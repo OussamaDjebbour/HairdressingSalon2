@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { isValidPhone } from './bookings';
+import { clientNameError, mobilePhoneError } from './clientDetails';
 import type { Period } from './period';
 
 /** i18n keys of the validation messages; fields render them through t(). */
@@ -16,17 +17,18 @@ export const MSG = {
   passwordRequired: 'form.error.passwordRequired',
 } as const;
 
+// The client's name and phone rules live in clientDetails.ts (the booking form uses them without zod).
 export const clientNameSchema = z
   .string()
   .trim()
   .superRefine((v, ctx) => {
-    if (v === '') ctx.addIssue({ code: 'custom', message: MSG.nameRequired });
-    else if (v.length < 2 || v.length > 80) ctx.addIssue({ code: 'custom', message: MSG.nameLength });
+    const message = clientNameError(v);
+    if (message) ctx.addIssue({ code: 'custom', message });
   });
 
 export const mobilePhoneSchema = z.string().superRefine((v, ctx) => {
-  if (v.trim() === '') ctx.addIssue({ code: 'custom', message: MSG.phoneRequired });
-  else if (!isValidPhone(v)) ctx.addIssue({ code: 'custom', message: MSG.phone });
+  const message = mobilePhoneError(v);
+  if (message) ctx.addIssue({ code: 'custom', message });
 });
 
 export const optionalMobilePhoneSchema = z.string().superRefine((v, ctx) => {
@@ -42,8 +44,6 @@ export const periodSchema = z.custom<Period | null>().superRefine((v, ctx) => {
   else if (v.from.getTime() > v.to.getTime()) ctx.addIssue({ code: 'custom', message: MSG.periodRequired });
 });
 
-export const clientDetailsSchema = z.object({ clientName: clientNameSchema, clientPhone: mobilePhoneSchema });
-export type ClientDetails = z.infer<typeof clientDetailsSchema>;
 
 /** The Promotion part of a service or pack form (mirrors the server's invalid_promo: all or none,
  *  0 <= promo < price, first day <= last day). Issues carry an i18n key. */
