@@ -58,8 +58,8 @@ export function ServicePhotoField({ id, currentUrl, category, value, onChange, o
     setBusy(true);
     onBusyChange(true);
     try {
-      const blob = await preparePhoto(file);
-      if (mine === latest.current) onChange({ kind: 'new', blob });
+      const { full, thumb } = await preparePhoto(file);
+      if (mine === latest.current) onChange({ kind: 'new', blob: full, thumb });
     } catch (err) {
       if (mine === latest.current) setError(t(`settings.error.${err instanceof PhotoError ? err.code : 'photo_unreadable'}`));
     } finally {

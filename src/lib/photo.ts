@@ -1,3 +1,5 @@
+import { THUMB_LONG_SIDE } from './thumbPath';
+
 export const MAX_PHOTO_BYTES = 25 * 1024 * 1024;
 export const PHOTO_LONG_SIDE = 1600;
 export const PHOTO_QUALITY = 0.82;
@@ -64,30 +66,49 @@ async function decodePhoto(file: File): Promise<Decoded> {
   }
 }
 
-/** Shrink a picked photo to a JPEG (long side 1600px) ready to upload. */
-export async function preparePhoto(file: File): Promise<Blob> {
+/** A picked photo made ready to upload: the photo (long side 1600px) and its thumbnail (480px), both JPEG. */
+export interface PreparedPhoto {
+  full: Blob;
+  thumb: Blob;
+}
+
+/** Draws `source` on a white canvas of the given size (a transparent PNG must not turn black). */
+function drawWhite(source: CanvasImageSource, width: number, height: number): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new PhotoError('photo_unreadable');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, width, height);
+  ctx.drawImage(source, 0, 0, width, height);
+  return canvas;
+}
+
+async function toJpeg(canvas: HTMLCanvasElement): Promise<Blob> {
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', PHOTO_QUALITY));
+  if (!blob) throw new PhotoError('photo_unreadable');
+  return blob;
+}
+
+/** Shrink a picked photo to a JPEG (long side 1600px) and a thumbnail (long side 480px), ready to upload. */
+export async function preparePhoto(file: File): Promise<PreparedPhoto> {
   // Some Android pickers hand over a real photo with an empty type: only a stated non-image type is
   // refused here; decoding decides the rest.
   if (file.type !== '' && !file.type.startsWith('image/')) throw new PhotoError('photo_not_image');
   if (file.size > MAX_PHOTO_BYTES) throw new PhotoError('photo_too_large');
 
   const photo = await decodePhoto(file);
+  let canvas: HTMLCanvasElement;
   try {
     const { width, height } = fitWithin(photo.width, photo.height, PHOTO_LONG_SIDE);
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) throw new PhotoError('photo_unreadable');
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, width, height);
-    ctx.drawImage(photo.source, 0, 0, width, height);
-    const blob = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob(resolve, 'image/jpeg', PHOTO_QUALITY),
-    );
-    if (!blob) throw new PhotoError('photo_unreadable');
-    return blob;
+    canvas = drawWhite(photo.source, width, height);
   } finally {
     photo.release();
   }
+  const full = await toJpeg(canvas);
+  // The thumbnail is drawn from the shrunk photo: no second decode of a phone's 12 MP original.
+  const small = fitWithin(canvas.width, canvas.height, THUMB_LONG_SIDE);
+  const thumb = await toJpeg(drawWhite(canvas, small.width, small.height));
+  return { full, thumb };
 }

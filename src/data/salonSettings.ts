@@ -6,7 +6,7 @@ import { toYmd } from './bookings';
 import { minutesToTime } from './week';
 import { currentSalonId } from './salon';
 import type { StoredCategory } from './categories';
-import { PHOTO_BUCKET } from './photoUrl';
+import { PHOTO_BUCKET, thumbPath } from './photoUrl';
 import type {
   AffectedBooking,
   AffectedReason,
@@ -214,7 +214,20 @@ const saveService = (i: SaveServiceInput) =>
     p_promo_to: i.promo?.to ?? null,
   });
 
-export type PhotoChange = { kind: 'keep' } | { kind: 'remove' } | { kind: 'new'; blob: Blob };
+/** `new`: the photo and its thumbnail, as preparePhoto made them. */
+export type PhotoChange = { kind: 'keep' } | { kind: 'remove' } | { kind: 'new'; blob: Blob; thumb: Blob };
+
+/**
+ * Uploads never change (a new photo gets a new name), so browsers and the CDN may keep them a year.
+ * Supabase's default is an hour.
+ */
+export const UPLOAD_CACHE_SECONDS = '31536000';
+
+/** An upload and its thumbnail, for deleting both. */
+const withThumb = (path: string) => {
+  const thumb = thumbPath(path);
+  return thumb ? [path, thumb] : [path];
+};
 
 export class ServiceSaveError extends Error {
   code: SettingsErrorCode;
@@ -233,14 +246,21 @@ export async function saveServiceWithPhoto(input: SaveServiceInput, photo: Photo
   let uploaded: string | null = null;
   if (photo.kind === 'new') {
     const path = `${currentSalonId()}/uploads/${crypto.randomUUID()}.jpg`;
-    let failed = false;
-    try {
-      const { error } = await bucket().upload(path, photo.blob, { contentType: 'image/jpeg', upsert: false });
-      failed = !!error;
-    } catch {
-      failed = true;
+    const options = { contentType: 'image/jpeg', upsert: false, cacheControl: UPLOAD_CACHE_SECONDS };
+    const put = async (name: string, blob: Blob) => {
+      try {
+        const { error } = await bucket().upload(name, blob, options);
+        return !error;
+      } catch {
+        return false;
+      }
+    };
+    // Both or neither: La carte shows the thumbnail and only falls back to the photo when it fails.
+    const [photoOk, thumbOk] = await Promise.all([put(path, photo.blob), put(thumbPath(path)!, photo.thumb)]);
+    if (!photoOk || !thumbOk) {
+      try { await bucket().remove(withThumb(path)); } catch { /* best effort */ }
+      throw new ServiceSaveError('upload_failed', null);
     }
-    if (failed) throw new ServiceSaveError('upload_failed', null);
     uploaded = path;
   }
 
@@ -255,7 +275,7 @@ export async function saveServiceWithPhoto(input: SaveServiceInput, photo: Photo
       oldPath = await rpc<string | null>('admin_set_service_photo', { p_id: id, p_path: uploaded });
     }
     if (oldPath) {
-      try { await bucket().remove([oldPath]); } catch { /* best effort */ }
+      try { await bucket().remove(withThumb(oldPath)); } catch { /* best effort */ }
     }
     return id;
   } catch (err) {
@@ -263,7 +283,7 @@ export async function saveServiceWithPhoto(input: SaveServiceInput, photo: Photo
     // If the photo RPC failed with no known server code (e.g. a lost response) it may have committed:
     // the service could now reference the file, so keep it (an orphan is harmless, a broken card is not).
     if (uploaded && (!photoCalled || code !== 'unknown')) {
-      try { await bucket().remove([uploaded]); } catch { /* best effort */ }
+      try { await bucket().remove(withThumb(uploaded)); } catch { /* best effort */ }
     }
     throw new ServiceSaveError(code, createdId);
   }

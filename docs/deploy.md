@@ -116,6 +116,21 @@ insert into public.salon_domains (domain, salon_id) values ('<your-project>.page
 After the first deploy (the merge), check it worked: view the page source of a salon's address. It shows
 that salon's `<title>` and a `<style>` with `--brand-*` values (`--brand-600: ...`).
 
+## Photo thumbnails (once, after the deploy that adds them)
+
+Since migration `20261202100000`, a photo the owner picks is uploaded with a small copy that La carte
+shows. Photos uploaded before have none: La carte falls back to the full photo, which works but is
+heavy on a phone. After that deploy (migration pushed, site published), run once from your machine:
+
+```bash
+pnpm photo-thumbs --dry-run   # lists, per salon, the thumbnails to make and the files to re-cache
+pnpm photo-thumbs
+```
+
+It also moves those files from Supabase's one-hour cache to one year. Running it again does nothing.
+The demo needs no new snapshot: it points at the photos, and their
+thumbnails sit next to them.
+
 ## 6. Launching a salon
 
 A tick-box version of this section, from collecting the owner's details to setting up her phone:

@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(47);
+select plan(53);
 
 insert into auth.users (id, instance_id, aud, role, email)
 values
@@ -125,7 +125,17 @@ select throws_ok($$ insert into storage.objects (bucket_id, name) values ('salon
   '42501', null, 'owner cannot upload a non-image name (.html)');
 select throws_ok($$ insert into storage.objects (bucket_id, name) values ('salon-photos', 'elegance/uploads/photo.jpg') $$,
   '42501', null, 'owner cannot upload a name that is not a uuid');
-select is((select count(*)::int from storage.objects where bucket_id = 'salon-photos'), 4, 'owner sees only her own uploads (3 seeded + 1 new)');
+select lives_ok($$ insert into storage.objects (bucket_id, name) values ('salon-photos', 'elegance/uploads/thumbs/12345678-1234-1234-1234-123456789012.jpg') $$,
+  'owner uploads a thumbnail into uploads/thumbs/');
+select throws_ok($$ insert into storage.objects (bucket_id, name) values ('salon-photos', 'rival/uploads/thumbs/12345678-1234-1234-1234-123456789012.jpg') $$,
+  '42501', null, 'owner cannot upload a thumbnail into another salon''s folder');
+select throws_ok($$ insert into storage.objects (bucket_id, name) values ('salon-photos', 'elegance/uploads/thumbs/photo.jpg') $$,
+  '42501', null, 'owner cannot upload a thumbnail whose name is not a uuid');
+select throws_ok($$ insert into storage.objects (bucket_id, name) values ('salon-photos', 'elegance/uploads/thumbs/thumbs/12345678-1234-1234-1234-123456789012.jpg') $$,
+  '42501', null, 'owner cannot upload deeper than uploads/thumbs/');
+select throws_ok($$ select public.admin_set_service_photo('maquillage', 'elegance/uploads/thumbs/12345678-1234-1234-1234-123456789012.jpg') $$,
+  'P0001', 'invalid_photo', 'a thumbnail cannot be a service''s photo');
+select is((select count(*)::int from storage.objects where bucket_id = 'salon-photos'), 5, 'owner sees only her own uploads (3 seeded + 1 new + 1 thumbnail)');
 with u as (update storage.objects set name = 'elegance/uploads/eeeeeeee-eeee-eeee-eeee-000000000000.jpg' where name = 'elegance/uploads/eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee.jpg' returning 1)
   select is(count(*)::int, 0, 'owner cannot update (overwrite or rename) a file') from u;
 select set_config('storage.allow_delete_query', 'true', true);
@@ -135,6 +145,8 @@ with d as (delete from storage.objects where name = 'elegance/coupe.jpg' returni
   select is(count(*)::int, 0, 'owner cannot delete the script''s files') from d;
 with d as (delete from storage.objects where name = 'elegance/uploads/eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee.jpg' returning 1)
   select is(count(*)::int, 1, 'owner deletes her own upload') from d;
+with d as (delete from storage.objects where name = 'elegance/uploads/thumbs/12345678-1234-1234-1234-123456789012.jpg' returning 1)
+  select is(count(*)::int, 1, 'owner deletes her own thumbnail') from d;
 reset role;
 select is((select count(*)::int from storage.objects where name in ('rival/uploads/cccccccc-cccc-cccc-cccc-cccccccccccc.jpg', 'elegance/coupe.jpg')), 2,
   'the protected files are still there');

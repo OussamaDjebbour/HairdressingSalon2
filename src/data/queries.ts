@@ -3,7 +3,7 @@ import { supabase } from '../lib/supabase';
 import type { Service, Stylist, Weekday } from './types';
 import type { CustomCategory } from './categories';
 import { currentSalonId } from './salon';
-import { photoUrl } from './photoUrl';
+import { photoThumbUrl, photoUrl } from './photoUrl';
 
 interface ServiceRow {
   id: string;
@@ -55,6 +55,7 @@ export async function fetchServices(includeInactive = false): Promise<Service[]>
     price: r.price,
     duration: r.duration,
     image: photoUrl(r.image),
+    thumb: photoThumbUrl(r.image),
     icon: r.icon,
     active: r.active,
     sortOrder: r.sort_order,
