@@ -1,4 +1,9 @@
 import '@testing-library/jest-dom';
+import { vi } from 'vitest';
+
+// The admin's full Supabase client (src/lib/supabaseAdmin.ts) only installs itself into
+// src/lib/supabase.ts, which tests mock: stub it so no real client is created.
+vi.mock('../lib/supabaseAdmin', () => ({ adminClient: null }));
 import { setCurrentSalon } from '../data/salon';
 import { ELEGANCE } from './salon';
 // Admin components are tested without AdminShell: give them the admin's texts too.

@@ -10,6 +10,8 @@ import { FeedbackProvider } from './feedback';
 import { loadAdminFonts } from '../../lib/adminFonts';
 // The admin's texts: kept out of the client page's bundle, added here for every admin page.
 import '../../i18n/admin';
+// The signed-in Supabase client: every admin screen renders inside this shell.
+import '../../lib/supabaseAdmin';
 
 // Inter and Fraunces: not linked by index.html, so the client page never downloads them.
 loadAdminFonts();

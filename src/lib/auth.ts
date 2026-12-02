@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from './supabase';
+// Sign-in lives in the admin's full client: loading this module installs it.
+import './supabaseAdmin';
 
 export function useSession() {
   const [session, setSession] = useState<Session | null>(null);

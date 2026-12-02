@@ -1,9 +1,8 @@
 import { useState, useMemo, useEffect, useLayoutEffect, useRef } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { TextField } from './form/TextField';
 import { FormSummary } from './form/FormSummary';
-import { clientDetailsSchema, type ClientDetails } from '../data/schemas';
+import type { ClientDetails } from '../data/clientDetails';
+import { useClientForm } from './booking/useClientForm';
 import { Check, ChevronLeft, ChevronRight, User, MessageCircle, AlertCircle, CalendarPlus, MapPin } from 'lucide-react';
 import { useLang } from '../context/LanguageContext';
 import {
@@ -113,11 +112,7 @@ export function Booking() {
     setError,
     clearErrors,
     formState: { errors, submitCount },
-  } = useForm<ClientDetails>({
-    resolver: zodResolver(clientDetailsSchema),
-    mode: 'onTouched',
-    defaultValues: rememberedValues(),
-  });
+  } = useClientForm(rememberedValues());
   const createVisitMutation = useCreateVisit();
   // The visit as booked (names, the staff the salon assigned, the booked times), frozen at confirm time.
   const [booked, setBooked] = useState<{ parts: VisitPart[]; total: number; date: Date | null } | null>(null);
@@ -309,7 +304,7 @@ export function Booking() {
           if (code === 'invalid_phone' || code === 'invalid_name') {
             const [name, message] =
               code === 'invalid_phone' ? (['clientPhone', 'form.error.phone'] as const) : (['clientName', 'form.error.nameLength'] as const);
-            setError(name, { type: 'server', message }, { shouldFocus: true });
+            setError(name, { message }, { shouldFocus: true });
             return;
           }
           // A promotion started or ended: fetch the prices again and show the server's total, which the
