@@ -1,0 +1,6 @@
+node_modules
+out
+# Generated or downloaded, never committed: pnpm vo, pnpm sfx, pnpm music
+public/vo
+public/sfx
+public/music

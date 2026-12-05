@@ -1,0 +1,490 @@
+{
+  "short": {
+    "fr": [
+      {
+        "src": "vo/fr/short-0.wav",
+        "text": "Moins d'appels en plein brushing.",
+        "seconds": 1.647
+      },
+      {
+        "src": "vo/fr/short-1.wav",
+        "text": "Vos clientes réservent en ligne, à toute heure.",
+        "seconds": 2.515
+      },
+      {
+        "src": "vo/fr/short-2.wav",
+        "text": "Vous êtes prévenue aussitôt,",
+        "seconds": 1.473
+      },
+      {
+        "src": "vo/fr/short-3.wav",
+        "text": "et vous confirmez d'un geste.",
+        "seconds": 1.508
+      },
+      {
+        "src": "vo/fr/short-4.wav",
+        "text": "Premier mois offert, sans engagement. Essayez Le Carnet Doré !",
+        "seconds": 4.355
+      }
+    ],
+    "en": [
+      {
+        "src": "vo/en/short-0.wav",
+        "text": "Fewer calls mid-blow-dry.",
+        "seconds": 1.688
+      },
+      {
+        "src": "vo/en/short-1.wav",
+        "text": "Clients book online, any time.",
+        "seconds": 2.275
+      },
+      {
+        "src": "vo/en/short-2.wav",
+        "text": "You're notified right away,",
+        "seconds": 1.452
+      },
+      {
+        "src": "vo/en/short-3.wav",
+        "text": "and confirm with one tap.",
+        "seconds": 1.975
+      },
+      {
+        "src": "vo/en/short-4.wav",
+        "text": "First month free, no commitment. Try Le Carnet Doré!",
+        "seconds": 3.8
+      }
+    ],
+    "ar": [
+      {
+        "src": "vo/ar/short-0.wav",
+        "text": "مكالمات أقل أثناء العمل.",
+        "seconds": 2.089
+      },
+      {
+        "src": "vo/ar/short-1.wav",
+        "text": "زبوناتكِ يحجزن عبر الإنترنت، في أي وقت.",
+        "seconds": 3.394
+      },
+      {
+        "src": "vo/ar/short-2.wav",
+        "text": "يصلكِ إشعار فوراً،",
+        "seconds": 1.6
+      },
+      {
+        "src": "vo/ar/short-3.wav",
+        "text": "وتؤكدين بلمسة واحدة.",
+        "seconds": 2.036
+      },
+      {
+        "src": "vo/ar/short-4.wav",
+        "text": "الشهر الأول مجاني، بدون التزام. جرّبي Le Carnet Doré!",
+        "seconds": 4.954
+      }
+    ]
+  },
+  "fr": [
+    [
+      {
+        "src": "vo/fr/0-0.wav",
+        "text": "En plein brushing, le téléphone sonne.",
+        "seconds": 2.503
+      },
+      {
+        "src": "vo/fr/0-1.wav",
+        "text": "Et les WhatsApp s'enchaînent.",
+        "seconds": 1.519
+      }
+    ],
+    [
+      {
+        "src": "vo/fr/1-0.wav",
+        "text": "Un appel manqué, une cliente perdue.",
+        "seconds": 2.307
+      },
+      {
+        "src": "vo/fr/1-1.wav",
+        "text": "Un oubli : deux clientes à la même heure.",
+        "seconds": 2.26
+      }
+    ],
+    [
+      {
+        "src": "vo/fr/2-0.wav",
+        "text": "Et si votre salon avait une réceptionniste qui ne dort jamais ?",
+        "seconds": 2.989
+      },
+      {
+        "src": "vo/fr/2-1.wav",
+        "text": "Le Carnet Doré : votre site, avec la réservation en ligne.",
+        "seconds": 3.788
+      }
+    ],
+    [
+      {
+        "src": "vo/fr/3-0.wav",
+        "text": "Sans application ni compte, la cliente choisit ses prestations,",
+        "seconds": 3.391
+      },
+      {
+        "src": "vo/fr/3-1.wav",
+        "text": "sa coiffeuse, puis une heure libre.",
+        "seconds": 1.913
+      },
+      {
+        "src": "vo/fr/3-2.wav",
+        "text": "Elle ne voit que les heures vraiment libres.",
+        "seconds": 1.809
+      }
+    ],
+    [
+      {
+        "src": "vo/fr/4-0.wav",
+        "text": "Elle envoie sa demande.",
+        "seconds": 1.369
+      },
+      {
+        "src": "vo/fr/4-1.wav",
+        "text": "Vous êtes prévenue sur votre téléphone.",
+        "seconds": 2.121
+      }
+    ],
+    [
+      {
+        "src": "vo/fr/5-0.wav",
+        "text": "Rien n'est confirmé sans vous,",
+        "seconds": 1.473
+      },
+      {
+        "src": "vo/fr/5-1.wav",
+        "text": "et le message WhatsApp à la cliente est déjà écrit,",
+        "seconds": 2.388
+      },
+      {
+        "src": "vo/fr/5-2.wav",
+        "text": "dans sa langue.",
+        "seconds": 0.941
+      }
+    ],
+    [
+      {
+        "src": "vo/fr/6-0.wav",
+        "text": "Votre agenda : une colonne par coiffeuse.",
+        "seconds": 2.573
+      },
+      {
+        "src": "vo/fr/6-1.wav",
+        "text": "Ajouter, déplacer, annuler :",
+        "seconds": 2.32
+      },
+      {
+        "src": "vo/fr/6-2.wav",
+        "text": "tout se fait depuis le téléphone.",
+        "seconds": 1.693
+      }
+    ],
+    [
+      {
+        "src": "vo/fr/7-0.wav",
+        "text": "Vos prix, vos horaires, vos promos : vous changez tout.",
+        "seconds": 3.337
+      },
+      {
+        "src": "vo/fr/7-1.wav",
+        "text": "Et les chiffres du mois, en un coup d'œil.",
+        "seconds": 2.202
+      }
+    ],
+    [
+      {
+        "src": "vo/fr/8-0.wav",
+        "text": "Moins d'appels, zéro double réservation :",
+        "seconds": 2.424
+      },
+      {
+        "src": "vo/fr/8-1.wav",
+        "text": "Le Carnet Doré, la réceptionniste qui ne dort jamais.",
+        "seconds": 2.989
+      },
+      {
+        "src": "vo/fr/8-2.wav",
+        "text": "Premier mois offert, sans engagement.",
+        "seconds": 2.249
+      },
+      {
+        "src": "vo/fr/8-3.wav",
+        "text": "Essayez la démo.",
+        "seconds": 1.138
+      }
+    ]
+  ],
+  "en": [
+    [
+      {
+        "src": "vo/en/0-0.wav",
+        "text": "Mid-blow-dry, the phone rings.",
+        "seconds": 2.473
+      },
+      {
+        "src": "vo/en/0-1.wav",
+        "text": "And the WhatsApps keep coming.",
+        "seconds": 1.913
+      }
+    ],
+    [
+      {
+        "src": "vo/en/1-0.wav",
+        "text": "A missed call, a lost client.",
+        "seconds": 2.416
+      },
+      {
+        "src": "vo/en/1-1.wav",
+        "text": "One slip: two clients at the same time.",
+        "seconds": 3.112
+      }
+    ],
+    [
+      {
+        "src": "vo/en/2-0.wav",
+        "text": "What if your salon had a receptionist who never sleeps?",
+        "seconds": 3.166
+      },
+      {
+        "src": "vo/en/2-1.wav",
+        "text": "Le Carnet Doré: your own site, with online booking.",
+        "seconds": 3.975
+      }
+    ],
+    [
+      {
+        "src": "vo/en/3-0.wav",
+        "text": "No app, no account: your client picks her services,",
+        "seconds": 3.54
+      },
+      {
+        "src": "vo/en/3-1.wav",
+        "text": "her stylist, then a free time.",
+        "seconds": 2.163
+      },
+      {
+        "src": "vo/en/3-2.wav",
+        "text": "She only sees times that are really free.",
+        "seconds": 2.525
+      }
+    ],
+    [
+      {
+        "src": "vo/en/4-0.wav",
+        "text": "She sends her request.",
+        "seconds": 1.55
+      },
+      {
+        "src": "vo/en/4-1.wav",
+        "text": "You get a notification on your phone.",
+        "seconds": 1.912
+      }
+    ],
+    [
+      {
+        "src": "vo/en/5-0.wav",
+        "text": "Nothing is confirmed without you,",
+        "seconds": 1.7
+      },
+      {
+        "src": "vo/en/5-1.wav",
+        "text": "and the WhatsApp message to your client is already written,",
+        "seconds": 2.865
+      },
+      {
+        "src": "vo/en/5-2.wav",
+        "text": "in her language.",
+        "seconds": 1.063
+      }
+    ],
+    [
+      {
+        "src": "vo/en/6-0.wav",
+        "text": "Your agenda: one column per stylist.",
+        "seconds": 2.898
+      },
+      {
+        "src": "vo/en/6-1.wav",
+        "text": "Add, move, cancel:",
+        "seconds": 1.575
+      },
+      {
+        "src": "vo/en/6-2.wav",
+        "text": "all from your phone.",
+        "seconds": 1.113
+      }
+    ],
+    [
+      {
+        "src": "vo/en/7-0.wav",
+        "text": "Your prices, hours and promotions: you change it all.",
+        "seconds": 3.698
+      },
+      {
+        "src": "vo/en/7-1.wav",
+        "text": "And the month's numbers, at a glance.",
+        "seconds": 2.45
+      }
+    ],
+    [
+      {
+        "src": "vo/en/8-0.wav",
+        "text": "Fewer calls, no double bookings:",
+        "seconds": 2.025
+      },
+      {
+        "src": "vo/en/8-1.wav",
+        "text": "Le Carnet Doré, the receptionist who never sleeps.",
+        "seconds": 3.512
+      },
+      {
+        "src": "vo/en/8-2.wav",
+        "text": "First month free, no commitment.",
+        "seconds": 1.862
+      },
+      {
+        "src": "vo/en/8-3.wav",
+        "text": "Try the demo.",
+        "seconds": 1.05
+      }
+    ]
+  ],
+  "ar": [
+    [
+      {
+        "src": "vo/ar/0-0.wav",
+        "text": "في منتصف تصفيف الشعر، يرنّ الهاتف.",
+        "seconds": 2.906
+      },
+      {
+        "src": "vo/ar/0-1.wav",
+        "text": "ورسائل واتساب لا تتوقف.",
+        "seconds": 2.057
+      }
+    ],
+    [
+      {
+        "src": "vo/ar/1-0.wav",
+        "text": "مكالمة فائتة تعني زبونة ضائعة.",
+        "seconds": 2.789
+      },
+      {
+        "src": "vo/ar/1-1.wav",
+        "text": "وسهو بسيط: زبونتان في الموعد نفسه.",
+        "seconds": 2.948
+      }
+    ],
+    [
+      {
+        "src": "vo/ar/2-0.wav",
+        "text": "ماذا لو كان لصالونكِ موظفة استقبال لا تنام؟",
+        "seconds": 3.415
+      },
+      {
+        "src": "vo/ar/2-1.wav",
+        "text": "Le Carnet Doré: موقعكِ الخاص، مع الحجز عبر الإنترنت.",
+        "seconds": 4.179
+      }
+    ],
+    [
+      {
+        "src": "vo/ar/3-0.wav",
+        "text": "بلا تطبيق ولا حساب، تختار الزبونة خدماتها،",
+        "seconds": 3.451
+      },
+      {
+        "src": "vo/ar/3-1.wav",
+        "text": "ومصففتها، ثم وقتاً متاحاً.",
+        "seconds": 2.768
+      },
+      {
+        "src": "vo/ar/3-2.wav",
+        "text": "لا ترى إلا الأوقات المتاحة فعلاً.",
+        "seconds": 2.397
+      }
+    ],
+    [
+      {
+        "src": "vo/ar/4-0.wav",
+        "text": "ترسل طلبها.",
+        "seconds": 1.261
+      },
+      {
+        "src": "vo/ar/4-1.wav",
+        "text": "ويصلكِ إشعار على هاتفكِ.",
+        "seconds": 2.121
+      }
+    ],
+    [
+      {
+        "src": "vo/ar/5-0.wav",
+        "text": "لا شيء يُؤكَّد من دونكِ،",
+        "seconds": 1.759
+      },
+      {
+        "src": "vo/ar/5-1.wav",
+        "text": "ورسالة واتساب للزبونة جاهزة مسبقاً،",
+        "seconds": 3.016
+      },
+      {
+        "src": "vo/ar/5-2.wav",
+        "text": "بلغتها.",
+        "seconds": 0.964
+      }
+    ],
+    [
+      {
+        "src": "vo/ar/6-0.wav",
+        "text": "مفكرتكِ: عمود لكل مصففة.",
+        "seconds": 2.821
+      },
+      {
+        "src": "vo/ar/6-1.wav",
+        "text": "إضافة، نقل، إلغاء:",
+        "seconds": 1.95
+      },
+      {
+        "src": "vo/ar/6-2.wav",
+        "text": "كل شيء من هاتفكِ.",
+        "seconds": 1.622
+      }
+    ],
+    [
+      {
+        "src": "vo/ar/7-0.wav",
+        "text": "أسعاركِ، ساعاتكِ، عروضكِ: تغيّرين كل شيء.",
+        "seconds": 4.222
+      },
+      {
+        "src": "vo/ar/7-1.wav",
+        "text": "وأرقام الشهر في لمحة.",
+        "seconds": 1.675
+      }
+    ],
+    [
+      {
+        "src": "vo/ar/8-0.wav",
+        "text": "مكالمات أقل، ولا حجز مزدوج:",
+        "seconds": 2.714
+      },
+      {
+        "src": "vo/ar/8-1.wav",
+        "text": "Le Carnet Doré، موظفة الاستقبال التي لا تنام.",
+        "seconds": 3.67
+      },
+      {
+        "src": "vo/ar/8-2.wav",
+        "text": "الشهر الأول مجاني، بدون التزام.",
+        "seconds": 2.8
+      },
+      {
+        "src": "vo/ar/8-3.wav",
+        "text": "جرّبي النسخة التجريبية.",
+        "seconds": 1.823
+      }
+    ]
+  ]
+}

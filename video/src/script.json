@@ -1,0 +1,214 @@
+{
+  "engine": "edge",
+  "edge": {
+    "voices": {
+      "fr": "fr-FR-DeniseNeural",
+      "en": "en-US-AvaMultilingualNeural",
+      "ar": "ar-DZ-AminaNeural"
+    },
+    "rate": {
+      "fr": "+8%",
+      "en": "+0%",
+      "ar": "+24%"
+    }
+  },
+  "voices": {
+    "fr": "Thomas",
+    "en": "Samantha",
+    "ar": "Majed"
+  },
+  "rate": {
+    "fr": 178,
+    "en": 172,
+    "ar": 225
+  },
+  "scenes": [
+    {
+      "id": "problem",
+      "fr": [
+        "En plein brushing, le téléphone sonne.",
+        "Et les WhatsApp s'enchaînent."
+      ],
+      "en": [
+        "Mid-blow-dry, the phone rings.",
+        "And the WhatsApps keep coming."
+      ],
+      "ar": [
+        "في منتصف تصفيف الشعر، يرنّ الهاتف.",
+        "ورسائل واتساب لا تتوقف."
+      ]
+    },
+    {
+      "id": "stakes",
+      "fr": [
+        "Un appel manqué, une cliente perdue.",
+        "Un oubli : deux clientes à la même heure."
+      ],
+      "en": [
+        "A missed call, a lost client.",
+        "One slip: two clients at the same time."
+      ],
+      "ar": [
+        "مكالمة فائتة تعني زبونة ضائعة.",
+        "وسهو بسيط: زبونتان في الموعد نفسه."
+      ]
+    },
+    {
+      "id": "solution",
+      "fr": [
+        "Et si votre salon avait une réceptionniste qui ne dort jamais ?",
+        "Le Carnet Doré : votre site, avec la réservation en ligne."
+      ],
+      "en": [
+        "What if your salon had a receptionist who never sleeps?",
+        "Le Carnet Doré: your own site, with online booking."
+      ],
+      "ar": [
+        "ماذا لو كان لصالونكِ موظفة استقبال لا تنام؟",
+        "Le Carnet Doré: موقعكِ الخاص، مع الحجز عبر الإنترنت."
+      ]
+    },
+    {
+      "id": "client",
+      "fr": [
+        "Sans application ni compte, la cliente choisit ses prestations,",
+        "sa coiffeuse, puis une heure libre.",
+        "Elle ne voit que les heures vraiment libres."
+      ],
+      "en": [
+        "No app, no account: your client picks her services,",
+        "her stylist, then a free time.",
+        "She only sees times that are really free."
+      ],
+      "ar": [
+        "بلا تطبيق ولا حساب، تختار الزبونة خدماتها،",
+        "ومصففتها، ثم وقتاً متاحاً.",
+        "لا ترى إلا الأوقات المتاحة فعلاً."
+      ]
+    },
+    {
+      "id": "notify",
+      "fr": [
+        "Elle envoie sa demande.",
+        "Vous êtes prévenue sur votre téléphone."
+      ],
+      "en": [
+        "She sends her request.",
+        "You get a notification on your phone."
+      ],
+      "ar": [
+        "ترسل طلبها.",
+        "ويصلكِ إشعار على هاتفكِ."
+      ]
+    },
+    {
+      "id": "confirm",
+      "fr": [
+        "Rien n'est confirmé sans vous,",
+        "et le message WhatsApp à la cliente est déjà écrit,",
+        "dans sa langue."
+      ],
+      "en": [
+        "Nothing is confirmed without you,",
+        "and the WhatsApp message to your client is already written,",
+        "in her language."
+      ],
+      "ar": [
+        "لا شيء يُؤكَّد من دونكِ،",
+        "ورسالة واتساب للزبونة جاهزة مسبقاً،",
+        "بلغتها."
+      ]
+    },
+    {
+      "id": "agenda",
+      "fr": [
+        "Votre agenda : une colonne par coiffeuse.",
+        "Ajouter, déplacer, annuler :",
+        "tout se fait depuis le téléphone."
+      ],
+      "en": [
+        "Your agenda: one column per stylist.",
+        "Add, move, cancel:",
+        "all from your phone."
+      ],
+      "ar": [
+        "مفكرتكِ: عمود لكل مصففة.",
+        "إضافة، نقل، إلغاء:",
+        "كل شيء من هاتفكِ."
+      ]
+    },
+    {
+      "id": "manage",
+      "fr": [
+        "Vos prix, vos horaires, vos promos : vous changez tout.",
+        "Et les chiffres du mois, en un coup d'œil."
+      ],
+      "en": [
+        "Your prices, hours and promotions: you change it all.",
+        "And the month's numbers, at a glance."
+      ],
+      "ar": [
+        "أسعاركِ، ساعاتكِ، عروضكِ: تغيّرين كل شيء.",
+        "وأرقام الشهر في لمحة."
+      ]
+    },
+    {
+      "id": "payoff",
+      "fr": [
+        "Moins d'appels, zéro double réservation :",
+        "Le Carnet Doré, la réceptionniste qui ne dort jamais.",
+        "Premier mois offert, sans engagement.",
+        "Essayez la démo."
+      ],
+      "en": [
+        "Fewer calls, no double bookings:",
+        "Le Carnet Doré, the receptionist who never sleeps.",
+        "First month free, no commitment.",
+        "Try the demo."
+      ],
+      "ar": [
+        "مكالمات أقل، ولا حجز مزدوج:",
+        "Le Carnet Doré، موظفة الاستقبال التي لا تنام.",
+        "الشهر الأول مجاني، بدون التزام.",
+        "جرّبي النسخة التجريبية."
+      ]
+    }
+  ],
+  "short": [
+    {
+      "scene": "problem",
+      "fr": "Moins d'appels en plein brushing.",
+      "en": "Fewer calls mid-blow-dry.",
+      "ar": "مكالمات أقل أثناء العمل."
+    },
+    {
+      "scene": "client",
+      "fr": "Vos clientes réservent en ligne, à toute heure.",
+      "en": "Clients book online, any time.",
+      "ar": "زبوناتكِ يحجزن عبر الإنترنت، في أي وقت."
+    },
+    {
+      "scene": "notify",
+      "fr": "Vous êtes prévenue aussitôt,",
+      "en": "You're notified right away,",
+      "ar": "يصلكِ إشعار فوراً،"
+    },
+    {
+      "scene": "confirm",
+      "fr": "et vous confirmez d'un geste.",
+      "en": "and confirm with one tap.",
+      "ar": "وتؤكدين بلمسة واحدة."
+    },
+    {
+      "scene": "end",
+      "fr": "Premier mois offert, sans engagement. Essayez Le Carnet Doré !",
+      "en": "First month free, no commitment. Try Le Carnet Doré!",
+      "ar": "الشهر الأول مجاني، بدون التزام. جرّبي Le Carnet Doré!"
+    }
+  ],
+  "say": {
+    "ar": {
+      "Le Carnet Doré": "لو كارني دوري"
+    }
+  }
+}
